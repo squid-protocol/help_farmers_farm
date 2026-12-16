@@ -1,0 +1,19 @@
+{% load static %}{% comment %}
+Title, description, canonical link and social-share tags for every page.
+A public page sets its own words by overriding the "seo" block in base.html:
+  {% block seo %}{% with title="..." description="..." %}{% include "partials/seo_head.html" %}{% endwith %}{% endblock %}
+Keep titles under 60 characters and descriptions between 120 and 155.
+canonical_url and SITE_URL come from helpfarmersfarm.seo.seo (one host, path only).
+{% endcomment %}{% with t=title|default:"Helping Farmers Farm" d=description|default:"Helping Farmers Farm connects volunteers with local farms and gives farm managers one place to track volunteer hours, waivers and seasonal work shares." %}
+    <title>{{ t }}</title>
+    <meta name="description" content="{{ d }}">
+    <link rel="canonical" href="{{ canonical_url }}">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Helping Farmers Farm">
+    <meta property="og:title" content="{{ t }}">
+    <meta property="og:description" content="{{ d }}">
+    <meta property="og:url" content="{{ canonical_url }}">
+    <meta property="og:image" content="{{ SITE_URL }}{% static 'images/volunteer_impact_by_veggies.webp' %}">
+    <meta property="og:image:alt" content="A farm dashboard showing seasonal volunteer hours broken down by crop and activity">
+    <meta name="twitter:card" content="summary_large_image">
+{% endwith %}
