@@ -1,5 +1,28 @@
 {% extends "base.html" %}
+{% block seo %}{% with title="Helping Farmers Farm | Farm Volunteer Management" description="Find a local farm and volunteer for a season. Farms list in a public directory, collect digital waivers, and track volunteer hours by crop and activity." %}{% include "partials/seo_head.html" %}{% endwith %}{% endblock %}
 {% load static %}
+{% block extra_head %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "{{ SITE_URL }}/#organization",
+      "name": "Helping Farmers Farm",
+      "url": "{{ SITE_URL }}/"
+    },
+    {
+      "@type": "WebSite",
+      "@id": "{{ SITE_URL }}/#website",
+      "name": "Helping Farmers Farm",
+      "url": "{{ SITE_URL }}/",
+      "publisher": {"@id": "{{ SITE_URL }}/#organization"}
+    }
+  ]
+}
+</script>
+{% endblock %}
 
 {% block content %}
 <!-- LEAFLET CSS -->
@@ -9,6 +32,9 @@
     <h1 class="text-5xl md:text-6xl font-extrabold text-gray-900 tracking-tight mb-6">
         Find a farm, <span class="text-green-600">volunteer for a season,</span> get veggies.
     </h1>
+    <p class="text-xl text-gray-500 max-w-3xl mx-auto leading-relaxed mb-10">
+        Helping Farmers Farm connects volunteers with local farms and CSA work share programs, and gives farm managers one place to manage their volunteer roster, collect liability waivers and track volunteer hours.
+    </p>
     
     <div class="flex flex-col sm:flex-row justify-center gap-4 mb-16">
         {% if user.is_authenticated %}

@@ -27,6 +27,11 @@ DEBUG = env("DEBUG")
 # Pull allowed hosts from .env, default to local development
 ALLOWED_HOSTS = env.list("ALLOWED_HOSTS", default=["127.0.0.1", "localhost"])
 
+# The one public origin used for canonical links, Open Graph URLs, the sitemap
+# and robots.txt, whatever host a request arrived on. Apex, not www: it is the
+# Cloudflare-proxied host and the one our emails link to.
+SITE_URL = env("SITE_URL", default="https://helpingfarmersfarm.com")
+
 # Application definition
 INSTALLED_APPS = [
     "django.contrib.admin",
@@ -35,6 +40,7 @@ INSTALLED_APPS = [
     "django.contrib.sessions",
     "django.contrib.messages",
     "django.contrib.staticfiles",
+    "django.contrib.sitemaps",
     "phonenumber_field",  # <-- Add this!
     "accounts",  # <-- Our custom user app
     "django_q",  # <-- ADD THIS
@@ -76,6 +82,7 @@ TEMPLATES = [
                 "django.template.context_processors.request",
                 "django.contrib.auth.context_processors.auth",
                 "django.contrib.messages.context_processors.messages",
+                "helpfarmersfarm.seo.seo",
             ],
         },
     },
